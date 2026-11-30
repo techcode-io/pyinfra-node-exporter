@@ -145,7 +145,7 @@ uninstall()
 from pyinfra_node_exporter import DEFAULT_SERVICE_ARGS, install
 
 install(
-    version="1.12.1",
+    version="1.13.1",
     system_user="node_exporter",
     system_group="node_exporter",
     service_args={
@@ -159,7 +159,7 @@ install(
 |------------------------|----------------|------------------------|-------------------------------------------------------------------------------|
 | `install`, `uninstall` | `system_user`  | `node_exporter`        | System user running the service                                               |
 | `install`, `uninstall` | `system_group` | `node_exporter`        | System group running the service                                              |
-| `install`              | `version`      | `1.12.1`               | node_exporter release version to download                                     |
+| `install`              | `version`      | `1.13.1`               | node_exporter release version to download                                     |
 | `install`              | `service_args` | `DEFAULT_SERVICE_ARGS` | Dict of `--flag: value` (or `None` for a bare flag) passed to `node_exporter` |
 
 ## :heart: Contributing
