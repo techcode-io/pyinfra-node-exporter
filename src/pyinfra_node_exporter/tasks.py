@@ -12,7 +12,7 @@ from pyinfra_node_exporter.facts import BINARY_PATH, NodeExporterVersion
 UNIT_PATH: Final[str] = "/etc/systemd/system/node_exporter.service"
 DOWNLOAD_DIR: Final[str] = "/tmp/node_exporter"
 
-DEFAULT_VERSION: Final[str] = "1.12.1"
+DEFAULT_VERSION: Final[str] = "1.13.1"
 DEFAULT_SYSTEM_USER: Final[str] = "node_exporter"
 DEFAULT_SYSTEM_GROUP: Final[str] = "node_exporter"
 DEFAULT_SERVICE_ARGS = MappingProxyType(
