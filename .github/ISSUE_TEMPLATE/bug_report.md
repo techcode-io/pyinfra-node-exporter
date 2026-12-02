@@ -1,31 +1,37 @@
 ---
-name: Bug report
-about: Create a report to help us improve
-title: ''
-labels: ''
+name: 🐛 Bug Report
+about: Report something that is not working as expected
+title: '[Bug]: '
+labels: 'type=defect,status=research'
 assignees: ''
-
 ---
 
-## Describe the bug
+## :bug: Bug Description
 A clear and concise description of what the bug is.
 
-## To Reproduce
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+## ✅ Expected Behavior
+What you expected to happen.
 
-## Expected behavior
-A clear and concise description of what you expected to happen.
+## ❌ Actual Behavior
+What actually happened.
 
-## Screenshots
-If applicable, add screenshots to help explain your problem.
+## 🔁 Steps to Reproduce
+Steps to reproduce the behavior, ideally as a minimal deploy script:
+```python
+from pyinfra_node_exporter import install
 
-## Desktop (please complete the following information):
- - OS: [e.g. iOS]
- - Version [e.g. 22]
+install(...)
+```
 
-## Additional context
-Add any other context about the problem here.
+## 🖥️ Environment
+- Controller OS: [e.g. macOS 26.x, Ubuntu 24.04]
+- Target OS: [e.g. Debian 13, Ubuntu 24.04]
+- Python: [e.g. 3.12.8]
+- pyinfra version: [e.g. 3.10.0]
+- pyinfra-node-exporter version / commit: [e.g. 0.1.0 or commit hash]
+
+## 📸 Screenshots / Logs
+If applicable, add screenshots, logs, or pyinfra output (`-v` / `--debug`).
+
+## 🧠 Additional Context
+Any other context about the problem (workarounds, frequency, etc.).

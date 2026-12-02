@@ -2,6 +2,7 @@
 name: CI
 
 on:
+  workflow_call:
   pull_request:
   push:
     branches:
@@ -18,30 +19,45 @@ concurrency:
 
 jobs:
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install environment
-        uses: ./.github/workflows/env-install
-
-      - name: Lint
-        run: uv run poe lint
+      - uses: techcode-io/github-actions/setup-uv@setup-uv/v1
+      - run: uv sync --locked
+      - run: uv run poe lint
 
   test:
-    needs:
-      - lint
-    runs-on: ubuntu-24.04
+    name: test (py${{ matrix.python }})
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
-
-      - name: Install environment
-        uses: ./.github/workflows/env-install
-
+      - uses: techcode-io/github-actions/setup-uv@setup-uv/v1
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      # The e2e tests run the deploy functions against a systemd container through podman:
+      # without it, they skip and the job passes doing nothing.
       - name: Install podman
         run: |
           sudo apt-get update
           sudo apt-get install -y podman
+      - run: uv run poe test
 
-      - name: Test
-        run: uv run poe test
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: techcode-io/github-actions/setup-uv@setup-uv/v1
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/

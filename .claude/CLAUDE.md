@@ -23,6 +23,10 @@ Managed with `uv`; a `poethepoet` task runner wraps the common commands (`pyproj
 - `uv run pytest tests/e2e/test_tasks.py::test_install_then_uninstall -v` — run the single e2e test
 - `uv run poe env:configure` — install pre-commit hooks (ruff-check, ruff-format, LF line endings,
   gitlint) for local development
+- `uv run poe project:upgrade` — bump `DEFAULT_VERSION` (in `tasks.py` and the README) to the
+  latest upstream `node_exporter` release, via `scripts/project.py`
+- `uv run poe release:pre` / `release` / `release:post` — release steps (see "CI and release"),
+  meant to run from the release workflows, not locally
 
 Always invoke tools through `uv run <tool>` (or the `poe` tasks above). Do not call
 `.venv/bin/<tool>` directly — `uv run` is what keeps the environment synced with `pyproject.toml`/
@@ -83,7 +87,7 @@ behind `_IS_NATIVE_AMD64 = platform.machine() in ("x86_64", "amd64")` in `test_t
 debugging a failure on Apple Silicon, don't assume it's a real regression — check whether it's this
 known emulation crash first (look for `taggedPointerPack` in the output).
 
-CI (`.github/workflows/ci.yml`) installs `podman` via `apt-get` before the test job for exactly
+CI (`.github/workflows/ci.yml`) installs `podman` via `apt-get` in the test job for exactly
 this reason — skip that step and the e2e test still "passes" by doing nothing.
 
 On macOS, a stopped podman machine (`podman machine start`) looks identical to podman being
@@ -92,6 +96,33 @@ absent — `_podman_available()` returns `False` either way and the module just 
 `subprocess.run` calls where `check=` is supplied dynamically through `**kwargs` (see
 `direct_bind()` in `tests/e2e/conftest.py`) need `# noqa: PLW1510` — ruff can't verify it
 statically.
+
+## CI and release
+
+The CI/release layout is copied from [`proclet`](https://github.com/techcode-io/proclet) — check
+it before changing these workflows or `scripts/release.py` (keep the two scripts diffable).
+
+- `.github/workflows/ci.yml`: push to `main`, PRs and `workflow_call`; three chained jobs: `lint`,
+  `test` (ubuntu × Python 3.12–3.15, installs podman) and `build` (`uv build`, uploads the `dist`
+  artifact). Every job uses `uv sync --locked`; `actions/*` and
+  `techcode-io/github-actions/*` are trusted and referenced by tag (`@v7`, `@setup-uv/v1`) so
+  they update without pin bumps; any other third-party action stays pinned by SHA.
+- Releases are cut by manually dispatching two workflows on `main`, each running a `poe` task of
+  `scripts/release.py` (runs `git`, `uv` and `gh` through `proclet`, a dev dependency):
+  1. `pre-release.yml` (input: `X.Y.Z`) runs `release:pre`: refuses an empty `## [Unreleased]`
+     changelog section, moves its entries under `## [X.Y.Z] - <today>`, updates the link
+     references, sets the version with `uv version` (keeps `uv.lock` in sync) and opens a PR from
+     `feat/pre-release-vX.Y.Z`. Merge it before going on.
+  2. `release.yml` (input: next version, `X.Y.Z-dev`) runs CI through `workflow_call`, tags the
+     version, creates the GitHub release from its changelog entries, publishes `dist` to PyPI via
+     trusted publishing (OIDC, GitHub environment `pypi`; the `publish` job must stay in
+     `release.yml`, the publisher is bound to that file), then `release:post` opens a PR from
+     `feat/post-release-vX.Y.Z-dev` setting the next version. Merge it too.
+- `pyproject.toml`'s `version` is `X.Y.Z.dev0` between releases (`uv version` normalizes `-dev`).
+- PRs opened with the workflow `GITHUB_TOKEN` (release PRs, Dependabot++) don't trigger `ci.yml`;
+  `release.yml` runs CI itself before publishing.
+- `CHANGELOG.md` (Keep a Changelog): add user-facing changes under `## [Unreleased]` as they land;
+  the release script stamps the version and date.
 
 ## Conventions
 

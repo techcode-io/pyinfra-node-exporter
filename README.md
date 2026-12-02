@@ -5,6 +5,12 @@
 </p>
 
 <h4 align="center">
+  <a href="https://pypi.org/project/pyinfra-node-exporter/">
+    <img src="https://img.shields.io/pypi/v/pyinfra-node-exporter?style=flat-square" alt="pypi version" style="height: 20px;">
+  </a>
+  <a href="https://pypi.org/project/pyinfra-node-exporter/">
+    <img src="https://img.shields.io/pypi/pyversions/pyinfra-node-exporter?style=flat-square" alt="python versions" style="height: 20px;">
+  </a>
   <a href="https://github.com/techcode-io/pyinfra-node-exporter/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/techcode-io/pyinfra-node-exporter/ci.yml?branch=main&label=ci&style=flat-square" alt="continuous integration" style="height: 20px;">
   </a>
@@ -18,14 +24,15 @@
 </h4>
 
 - [Source](https://github.com/techcode-io/pyinfra-node-exporter)
+- [Changelog](https://github.com/techcode-io/pyinfra-node-exporter/blob/main/CHANGELOG.md)
 - [Issues](https://github.com/techcode-io/pyinfra-node-exporter/issues)
 - [Contact](mailto:adrien.mannocci@gmail.com)
 - [Maintained by techcode.io](https://techcode.io)
 
 ## :package: Prerequisites
 
-- [uv](https://docs.astral.sh/uv/) for development.
-- [Podman](https://podman.io/docs) to run the end-to-end tests.
+- Python 3.12 or newer and [pyinfra](https://pyinfra.com) 3.x on the machine running the deploy.
+- `linux-amd64` target hosts running systemd.
 
 ## :sparkles: Features
 
@@ -39,50 +46,6 @@
 - We needed to manage `node_exporter` the same way across every server we operate.
 - The solution should be reusable across pyinfra projects instead of copy-pasted between deploy scripts.
 - The solution should be idempotent and skip work that has already been done.
-
-## :hammer: Workflow
-
-### Setup
-
-The following steps will ensure your project is cloned properly.
-
-1. Clone repository:
-   ```shell
-   git clone https://github.com/techcode-io/pyinfra-node-exporter
-   cd pyinfra-node-exporter
-   ```
-2. Install dependencies and setup environment:
-   ```shell
-   uv sync
-   uv run poe env:configure
-   ```
-
-### Lint
-
-- To lint you have to use the workflow.
-
-```bash
-uv run poe lint
-```
-
-### Format
-
-- To format you have to use the workflow.
-
-```bash
-uv run poe fmt
-```
-
-- It will format the project code using `ruff`.
-
-### Test
-
-- To test you have to use the workflow.
-- Tests are based on `pytest` and run the deploy functions against a real systemd container via Podman.
-
-```bash
-uv run poe test
-```
 
 ## 📖 Usage
 
@@ -98,25 +61,12 @@ uv run poe test
 
 ### How to install node_exporter
 
-- This project isn't published to PyPI yet, so add it as a git dependency pinned to a commit.
-- Find the commit you want to pin to on
-  the [commit history](https://github.com/techcode-io/pyinfra-node-exporter/commits/main), then add it to your pyinfra
-  project.
+- Add it to your pyinfra project from [PyPI](https://pypi.org/project/pyinfra-node-exporter/).
 
 ```bash
-uv add git+https://github.com/techcode-io/pyinfra-node-exporter --rev <commit-sha>
+uv add pyinfra-node-exporter
 # or
-pip install git+https://github.com/techcode-io/pyinfra-node-exporter@<commit-sha>
-```
-
-- This adds the following to your `pyproject.toml`, which you can also edit directly.
-
-```toml
-[project]
-dependencies = ["pyinfra-node-exporter"]
-
-[tool.uv.sources]
-pyinfra-node-exporter = { git = "https://github.com/techcode-io/pyinfra-node-exporter", rev = "<commit-sha>" }
+pip install pyinfra-node-exporter
 ```
 
 - Then call `install()` from a deploy script.
@@ -169,6 +119,7 @@ notifications about new versions, and give it a :star2: **GitHub Star**!
 
 You can also contribute by:
 
+- Reading the [contributing guide](CONTRIBUTING.md) to set up the project, lint, format and test.
 - Sending a [Pull Request](https://github.com/techcode-io/pyinfra-node-exporter/pulls) with your awesome new features
   and bug fixed.
 - Be part of the community and help resolve [Issues](https://github.com/techcode-io/pyinfra-node-exporter/issues).
