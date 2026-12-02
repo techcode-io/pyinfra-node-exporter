@@ -12,3 +12,5 @@ dist
 .DS_Store
 pyrightconfig.json
 pyinfra-debug.log
+reports
+reports

@@ -18,6 +18,14 @@
   color: "6da0e2"
   description: "Related to source code"
   aliases: []
+- name: "good first issue"
+  color: "7057ff"
+  description: "Good for newcomers"
+  aliases: []
+- name: "help wanted"
+  color: "008672"
+  description: "Extra attention is needed"
+  aliases: []
 - name: "platform=all"
   color: "f39b67"
   description: "Affects or is relevant to all supported platforms"
@@ -33,7 +41,7 @@
 - name: "status=duplicate"
   color: "c5c5c5"
   description: "This issue duplicates an existing one"
-  aliases: []
+  aliases: ["duplicate"]
 - name: "status=fixed"
   color: "7caf73"
   description: "The issue has been resolved"
@@ -45,7 +53,7 @@
 - name: "status=invalid"
   color: "c5c5c5"
   description: "The issue is not valid"
-  aliases: []
+  aliases: ["invalid"]
 - name: "status=obsolete"
   color: "c5c5c5"
   description: "The issue is outdated or no longer relevant"
@@ -61,7 +69,7 @@
 - name: "status=will-not-fix"
   color: "c5c5c5"
   description: "The issue has been acknowledged but won’t be addressed"
-  aliases: []
+  aliases: ["wontfix"]
 - name: "status=working-as-intended"
   color: "c5c5c5"
   description: "The behavior reported is correct and not a bug"
@@ -73,15 +81,19 @@
 - name: "type=defect"
   color: "d23a2b"
   description: "A bug or error that needs to be fixed"
-  aliases: []
+  aliases: ["bug"]
+- name: "type=dependencies"
+  color: "f1d76c"
+  description: "Updates a dependency"
+  aliases: ["dependencies"]
 - name: "type=documentation"
   color: "f1d76c"
   description: "Related to docs: missing info, typos, updates, or improvements"
-  aliases: []
+  aliases: ["documentation"]
 - name: "type=enhancement"
   color: "f1d76c"
   description: "Improves an existing feature or component"
-  aliases: []
+  aliases: ["enhancement"]
 - name: "type=other"
   color: "f1d76c"
   description: "Miscellaneous activities not covered by other type= labels"
