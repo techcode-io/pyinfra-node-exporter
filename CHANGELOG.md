@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 First public release.
 
 ### Added
@@ -20,4 +22,5 @@ First public release.
   group.
 - Support for Python 3.12 to 3.15, managing `linux-amd64` hosts.
 
-[Unreleased]: https://github.com/techcode-io/pyinfra-node-exporter/commits/main
+[Unreleased]: https://github.com/techcode-io/pyinfra-node-exporter/compare/0.1.0...HEAD
+[0.1.0]: https://github.com/techcode-io/pyinfra-node-exporter/releases/tag/0.1.0
