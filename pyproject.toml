@@ -1,6 +1,6 @@
 [project]
 name = "pyinfra-node-exporter"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Install and uninstall Prometheus node_exporter with pyinfra."
 authors = [
     { name = "Adrien Mannocci", email = "adrien.mannocci@gmail.com" }
