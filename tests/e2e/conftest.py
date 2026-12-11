@@ -40,11 +40,16 @@ def direct_bind(
     return run
 
 
+def _podman_missing(*args, **kwargs) -> subprocess.CompletedProcess:
+    raise FileNotFoundError("podman not found")
+
+
 try:
     podman = direct_bind("podman", capture_output=True, text=True, check=False)
     podman_setup = direct_bind("podman", capture_output=True, check=True)
 except FileNotFoundError:
-    podman = podman_setup = None
+    # Never called: the module is skipped when podman is missing.
+    podman = podman_setup = _podman_missing
 
 pyinfra = direct_bind(
     "pyinfra", capture_output=True, text=True, timeout=300, check=False
@@ -53,7 +58,7 @@ pyinfra = direct_bind(
 
 @cache
 def _podman_available() -> bool:
-    if podman is None:
+    if podman is _podman_missing:
         return False
     return podman("info").returncode == 0
 
