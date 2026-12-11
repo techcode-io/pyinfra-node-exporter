@@ -23,7 +23,7 @@ You need [Python](https://www.python.org/downloads/) 3.12 or newer and
 
 | Task | Command | What it does |
 |---|---|---|
-| Lint | `uv run poe lint` | Lints the project code with `ruff`. |
+| Lint | `uv run poe lint` | Lints the project code with `ruff` and type checks it with `ty`. |
 | Format | `uv run poe fmt` | Formats the project code with `ruff`. |
 | Test | `uv run poe test` | Runs the test suite with `pytest`, deploying against a real systemd container through Podman. |
 | Upgrade | `uv run poe project:upgrade` | Bumps the default `node_exporter` version to its latest release. |

@@ -17,7 +17,7 @@ Managed with `uv`; a `poethepoet` task runner wraps the common commands (`pyproj
 `[tool.poe.tasks]`):
 
 - `uv sync` — install/update the dev environment
-- `uv run poe lint` (or `uv run ruff check src`) — lint
+- `uv run poe lint` — lint (`ruff check src`) then type check (`ty check src scripts tests`)
 - `uv run poe fmt` — fix import order + format (`ruff check --select I --fix` then `ruff format`)
 - `uv run poe test` (or `uv run pytest tests`) — run the test suite
 - `uv run pytest tests/e2e/test_tasks.py::test_install_then_uninstall -v` — run the single e2e test

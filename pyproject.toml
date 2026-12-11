@@ -55,6 +55,7 @@ dev = [
     "proclet>=0.1.2", # Apache-2.0
     "pytest>=9.1.1", # MIT
     "ruff>=0.15.21", # MIT
+    "ty>=1.4.0",
     "urllib3>=2.6.0", # MIT
 ]
 
@@ -63,8 +64,14 @@ help = "Setup project environment."
 cmd = "pre-commit install"
 
 [tool.poe.tasks.lint]
-help = "Lint code project."
-cmd = "ruff check src"
+help = "Lint and type check code project."
+sequence = [
+    { cmd = "ruff check src" },
+    { cmd = "ty check src scripts tests" },
+]
+
+[tool.ty.environment]
+python-platform = "all"
 
 [tool.poe.tasks.fmt]
 help = "Format code project."
