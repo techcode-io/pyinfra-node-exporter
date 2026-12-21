@@ -41,7 +41,18 @@ README_TABLE_PATTERN: Final[re.Pattern] = re.compile(
 
 def fetch_latest_version() -> str:
     """Return the latest node_exporter release version (eg ``1.12.1``), without the ``v`` prefix."""
-    response = urllib3.request("GET", LATEST_RELEASE_URL)
+    headers = {"Accept": "application/vnd.github+json"}
+    # Unauthenticated API calls are rate limited per IP (shared on GitHub-hosted runners).
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    response = urllib3.request("GET", LATEST_RELEASE_URL, headers=headers)
+    if response.status != 200:
+        print(
+            f"GET {LATEST_RELEASE_URL} failed with HTTP {response.status}: "
+            f"{response.data.decode(errors='replace')}",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     return response.json()["tag_name"].removeprefix("v")
 
 

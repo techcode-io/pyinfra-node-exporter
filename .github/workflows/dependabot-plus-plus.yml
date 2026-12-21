@@ -29,6 +29,8 @@ jobs:
 
       - name: Upgrade project
         id: upgrade
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: uv run poe project:upgrade_ci
 
       - name: Create Pull Request
